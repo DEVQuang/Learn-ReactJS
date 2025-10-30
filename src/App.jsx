@@ -6,6 +6,7 @@ import DemoToDoList from "./Practice/DemoToDoList";
 import Asdcomponnent from "./Practice/DemoToDoList";
 import PreviewAvarta from "./Practice/PreviewAvarta";
 import RandomGift from "./Practice/useState/RandomGift";
+import UseEffectCallBack from "./Practice/useEffect/useEffectcallback";
 // const gifts = [
 //   "Tivi Samsung",
 //   "Laptop Lenovo",
@@ -29,13 +30,37 @@ import RandomGift from "./Practice/useState/RandomGift";
 //   },
 // ];
 function App() {
-  const [show, setShow] = useState(false);
+  const [showUseEffect, setShowUseEffect] = useState(false);
+  const [showUseStae, setShowUseState] = useState(false);
   return (
     <div>
-      {/* <DemoToDoList />
-      <button onClick={() => setShow(!show)}>Toggle</button>
-      {show && <PreviewAvarta />} */}
-      <RandomGift />
+      <div
+        style={{
+          display: "flex",
+          gap: "20px",
+          justifyContent: "center",
+          padding: "10px",
+          position: "sticky", // hoặc fixed nếu muốn luôn dính đầu
+          top: 0,
+          backgroundColor: "white",
+          zIndex: 100,
+        }}
+      >
+        {/* Mounted && Unmounted component */}
+        <div>
+          <button onClick={() => setShowUseEffect(!showUseEffect)}>
+            UseEffectCallBack
+          </button>
+
+          <button onClick={() => setShowUseState(!showUseStae)}>
+            UseState-RandomGifts
+          </button>
+        </div>
+      </div>
+      <div style={{ marginTop: "20px", padding: "10px" }}>
+        {showUseEffect && <UseEffectCallBack />}
+        {showUseStae && <RandomGift />}
+      </div>
     </div>
   );
 }
