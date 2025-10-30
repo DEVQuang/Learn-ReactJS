@@ -1,0 +1,35 @@
+  {/* Random phần thưởng */}
+      {/* <div>
+           <h1>Phần thưởng có thể nhận:</h1>
+      <ul>
+        {gifts.map((items,index) => (
+          <li key={index}>{items}</li>
+        ))}
+      </ul>
+      <h2>{ gift|| 'Chưa có phần thưởng'}</h2>
+      <button onClick={handldeGift}  style={{padding: "20px"}}>Nhận thưởng</button> 
+      </div> */}
+
+
+// UseState with Input button
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const handleSubmit = () => {
+    console.log({
+      name,
+      email,
+    });
+  };
+   <div style={{padding: '32px'}}> 
+        <input 
+          value={name}
+          onChange={e => setName(e.target.value)}
+        />
+        <input 
+        // value={email}
+          onChange={e => setEmail(e.target.value)}
+        />
+        <button onClick={handleSubmit}>Submit</button>
+    </div>
+
+// TwoWay binding with Radio Button

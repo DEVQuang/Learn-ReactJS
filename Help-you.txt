@@ -1,0 +1,12 @@
+my-first-react-app/
+├── node_modules/          📦 Các gói npm đã cài đặt
+├── public/                🌐 Tài nguyên tĩnh
+├── src/  
+│   ├── assets/            🖼️ Ảnh và file tĩnh
+│   ├── App.css            🎨 Style cho App
+│   ├── App.jsx            ⚛️ Component App chính
+│   └── main.jsx           🚀 Điểm khởi đầu render <App /> lên DOM
+├── index.html             📝 Template HTML chính
+├── package.json           📦 Metadata dự án & dependencies
+├── vite.config.js         ⚙️ File cấu hình Vite
+└── README.md              📘 Tài liệu dự án

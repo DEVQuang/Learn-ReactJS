@@ -1,0 +1,89 @@
+import reactLogo from "./assets/react.svg";
+import viteLogo from "/vite.svg";
+import "./App.css";
+import { useState } from "react";
+
+// const gifts = [
+//   "Tivi Samsung",
+//   "Laptop Lenovo",
+//   "Iphone 14 ProMax"
+// ]
+const drinks = [
+  {
+    id: 1,
+    name: "Laptop",
+    price: 20000000,
+  },
+  {
+    id: 2,
+    name: "Tivi ",
+    price: 35000000,
+  },
+  {
+    id: 3,
+    name: "Điện thoại",
+    price: 12000000,
+  },
+];
+function App() {
+  const [checked, setChecked] = useState([]);
+  const handleCheck = (id) => {
+    setChecked((prev) => {
+      const isChecked = prev.includes(id);
+      if (isChecked) {
+        // Bỏ chọn bằng cách filter mảng đã được chọn
+        return checked.filter((item) => item !== id);
+      } else {
+        return [...prev, id];
+      }
+    });
+  };
+  console.log(checked);
+  const selectedDrinks = drinks.filter((d) => checked.includes(d.id));
+  console.log(selectedDrinks);
+  const totalPrice = selectedDrinks.reduce(
+    (acc, drink) => acc + drink.price,
+    0
+  );
+  const handleSubmit = () => {
+    if (checked.length === 0) {
+      alert("Vui lòng chọn hàng");
+    } else {
+      alert("Bạn đã mua hàng thành công");
+    }
+  };
+  return (
+    <div style={{ padding: "32px" }}>
+      {drinks.map((drink) => (
+        <div key={drink.id}>
+          <input
+            type="checkbox"
+            checked={checked.includes(drink.id)}
+            onChange={() => handleCheck(drink.id)}
+          />
+          {drink.name}
+        </div>
+      ))}
+
+      <button onClick={handleSubmit}>Submit</button>
+
+      {checked.length > 0 ? (
+        <>
+          <ul>
+            <p>Bạn đã chọn: </p>
+            {selectedDrinks.map((d) => (
+              <li key={d.id}>
+                {d.name} {d.price.toLocaleString("vi-VN")}đ
+              </li>
+            ))}
+          </ul>
+          <p>Tổng tiền: {totalPrice.toLocaleString()}đ</p>
+        </>
+      ) : (
+        <p>Vui lòng chọn món</p>
+      )}
+    </div>
+  );
+}
+
+export default App;
